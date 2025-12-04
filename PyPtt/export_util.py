@@ -97,7 +97,12 @@ def export_post_to_markdown(post_dict: Dict, output_path: str) -> None:
     author = _safe_get(post_dict, data_type.PostField.author, 'Unknown')
     board = _safe_get(post_dict, data_type.PostField.board, 'Unknown')
     date = _safe_get(post_dict, data_type.PostField.date, '')
-    content = _safe_get(post_dict, data_type.PostField.content, '')
+    
+    # Try to get full_content first (complete article), fallback to content
+    content = _safe_get(post_dict, data_type.PostField.full_content, '')
+    if not content:
+        content = _safe_get(post_dict, data_type.PostField.content, '')
+    
     url = _safe_get(post_dict, data_type.PostField.url, '')
     ip = _safe_get(post_dict, data_type.PostField.ip, '')
     location = _safe_get(post_dict, data_type.PostField.location, '')
@@ -162,7 +167,12 @@ def export_post_to_plaintext(post_dict: Dict, output_path: str) -> None:
     author = _safe_get(post_dict, data_type.PostField.author, 'Unknown')
     board = _safe_get(post_dict, data_type.PostField.board, 'Unknown')
     date = _safe_get(post_dict, data_type.PostField.date, '')
-    content = _safe_get(post_dict, data_type.PostField.content, '')
+    
+    # Try to get full_content first (complete article), fallback to content
+    content = _safe_get(post_dict, data_type.PostField.full_content, '')
+    if not content:
+        content = _safe_get(post_dict, data_type.PostField.content, '')
+    
     url = _safe_get(post_dict, data_type.PostField.url, '')
     ip = _safe_get(post_dict, data_type.PostField.ip, '')
     location = _safe_get(post_dict, data_type.PostField.location, '')
@@ -225,6 +235,11 @@ def export_post_to_csv(post_dict: Dict, output_path: str, append: bool = False) 
         >>> export_post_to_csv(post, 'article.csv')
     """
     # Extract post fields
+    # Try to get full_content first (complete article), fallback to content
+    content = _safe_get(post_dict, data_type.PostField.full_content, '')
+    if not content:
+        content = _safe_get(post_dict, data_type.PostField.content, '')
+    
     row = {
         'board': _safe_get(post_dict, data_type.PostField.board),
         'aid': _safe_get(post_dict, data_type.PostField.aid),
@@ -232,7 +247,7 @@ def export_post_to_csv(post_dict: Dict, output_path: str, append: bool = False) 
         'author': _safe_get(post_dict, data_type.PostField.author),
         'date': _safe_get(post_dict, data_type.PostField.date),
         'title': _safe_get(post_dict, data_type.PostField.title),
-        'content': _safe_get(post_dict, data_type.PostField.content),
+        'content': content,
         'url': _safe_get(post_dict, data_type.PostField.url),
         'ip': _safe_get(post_dict, data_type.PostField.ip),
         'location': _safe_get(post_dict, data_type.PostField.location),
@@ -440,8 +455,8 @@ def export_board_to_markdown(ptt_bot, board: str, output_dir: str,
         current = index - start_index + 1
         
         try:
-            # Get post
-            post = ptt_bot.get_post(board, index=index)
+            # Get post with full content (query=False to get content and all fields)
+            post = ptt_bot.get_post(board, index=index, query=False)
             
             if post is None:
                 stats['skipped'] += 1

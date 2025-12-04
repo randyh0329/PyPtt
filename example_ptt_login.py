@@ -18,7 +18,7 @@ def main():
         # Replace with your actual PTT credentials
         ptt_bot.login(
             ptt_id='your_ptt_id',
-            password='your_ptt_password',
+            ptt_pw='your_ptt_password',
             kick_other_session=True  # Kick other sessions if already logged in
         )
         
@@ -27,8 +27,8 @@ def main():
         # Example: Get board information
         # Some popular PTT boards: Gossiping, Stock, Baseball, etc.
         board_info = ptt_bot.get_board_info('Python')
-        print(f"Board: {board_info.board}")
-        print(f"Moderators: {board_info.moderators}")
+        print(f"Board: {board_info[PyPtt.BoardField.board]}")
+        print(f"Moderators: {board_info[PyPtt.BoardField.moderators]}")
         
         # Example: Get newest post index
         newest_index = ptt_bot.get_newest_index(PyPtt.NewIndex.BOARD, board='Python')
@@ -36,14 +36,15 @@ def main():
         
         # Example: Get post list
         if newest_index > 0:
+            # Get last 10 posts using limit and offset
             post_list = ptt_bot.get_post_list(
                 board='Python',
-                start_index=max(1, newest_index - 10),
-                end_index=newest_index
+                limit=10,
+                offset=max(0, newest_index - 10)
             )
             print(f"\nFound {len(post_list)} posts:")
             for post in post_list:
-                print(f"  [{post.index}] {post.title} by {post.author}")
+                print(f"  [{post[PyPtt.PostField.index]}] {post[PyPtt.PostField.title]} by {post[PyPtt.PostField.author]}")
         
     except PyPtt.exceptions.LoginError:
         print("Login failed! Please check your credentials.")

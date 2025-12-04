@@ -18,7 +18,7 @@ def main():
         # Replace with your actual PTT2 credentials
         ptt_bot.login(
             ptt_id='your_ptt2_id',
-            password='your_ptt2_password',
+            ptt_pw='your_ptt2_password',
             kick_other_session=True  # Kick other sessions if already logged in
         )
         
@@ -28,8 +28,8 @@ def main():
         # PTT2 has different boards than PTT1
         # Some popular PTT2 boards: Ptt2Law, Amginevar, etc.
         board_info = ptt_bot.get_board_info('Ptt2Law')
-        print(f"Board: {board_info.board}")
-        print(f"Moderators: {board_info.moderators}")
+        print(f"Board: {board_info[PyPtt.BoardField.board]}")
+        print(f"Moderators: {board_info[PyPtt.BoardField.moderators]}")
         
         # Example: Get newest post index
         newest_index = ptt_bot.get_newest_index(PyPtt.NewIndex.BOARD, board='Ptt2Law')
@@ -37,14 +37,15 @@ def main():
         
         # Example: Get post list
         if newest_index > 0:
+            # Get last 10 posts using limit and offset
             post_list = ptt_bot.get_post_list(
                 board='Ptt2Law',
-                start_index=max(1, newest_index - 10),
-                end_index=newest_index
+                limit=10,
+                offset=max(0, newest_index - 10)
             )
             print(f"\nFound {len(post_list)} posts:")
             for post in post_list:
-                print(f"  [{post.index}] {post.title} by {post.author}")
+                print(f"  [{post[PyPtt.PostField.index]}] {post[PyPtt.PostField.title]} by {post[PyPtt.PostField.author]}")
         
     except PyPtt.exceptions.LoginError:
         print("Login failed! Please check your credentials.")

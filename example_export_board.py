@@ -30,7 +30,7 @@ def main():
         print(f"Logging in as {PTT2_ID}...")
         ptt_bot.login(
             ptt_id=PTT2_ID,
-            password=PTT2_PASSWORD,
+            ptt_pw=PTT2_PASSWORD,
             kick_other_session=True
         )
         print("✓ Login successful!")
