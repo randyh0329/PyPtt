@@ -19,8 +19,8 @@ def main():
         # Login to PTT
         # Replace with your actual PTT credentials
         ptt_bot.login(
-            ptt_id='randyh0329',
-            ptt_pw='a239511',
+            ptt_id='your_ptt_id',
+            ptt_pw='your_ptt_password',
             kick_other_session=True  # Kick other sessions if already logged in
         )
         
