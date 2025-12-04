@@ -14,6 +14,7 @@ def main():
     # Create API instance for PTT1 (ptt.cc)
     # Use PyPtt.HOST.PTT1 to connect to ptt.cc
     ptt_bot = PyPtt.API(host=PyPtt.HOST.PTT1)
+    target_board = 'Baseball'
     
     try:
         # Login to PTT
@@ -28,19 +29,19 @@ def main():
         
         # Example: Get board information
         # Some popular PTT boards: Gossiping, Stock, Baseball, etc.
-        board_info = ptt_bot.get_board_info('Baseball')
+        board_info = ptt_bot.get_board_info(target_board)
         print(f"Board: {board_info[PyPtt.BoardField.board]}")
         print(f"Moderators: {board_info[PyPtt.BoardField.moderators]}")
         
         # Example: Get newest post index
-        newest_index = ptt_bot.get_newest_index(PyPtt.NewIndex.BOARD, board='Baseball')
+        newest_index = ptt_bot.get_newest_index(PyPtt.NewIndex.BOARD, board=target_board)
         print(f"Newest post index: {newest_index}")
         
         # Example: Get post list
         if newest_index > 0:
             # Get last 10 posts using limit and offset
             post_list = ptt_bot.get_post_list(
-                board='Baseball',
+                board=target_board,
                 limit=3,
                 offset=max(0, newest_index - 3)
             )
@@ -51,7 +52,7 @@ def main():
                 # Fetch full post content
                 try:
                     full_post = ptt_bot.get_post(
-                        board='Baseball', 
+                        board=target_board, 
                         index=post[PyPtt.PostField.index]
                     )
                     print(f" [{full_post.get(PyPtt.PostField.content, '')[:20]}...]")
